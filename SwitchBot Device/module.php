@@ -56,11 +56,11 @@ class SwitchBotDevice extends IPSModule
                     // Darstellung (Enumeration) direkt bei der Registrierung gesetzt.
                     $this->RegisterVariableInteger('lockControl', $this->Translate('Control'), [
                         'PRESENTATION' => VARIABLE_PRESENTATION_ENUMERATION,
-                        'ICON'         => 'Lock',
+                        'ICON'         => 'lock',
                         'OPTIONS'      => json_encode([
-                            ['Value' => 0, 'Caption' => $this->Translate('Open Door'), 'IconValue' => 'door-open', 'IconActive' => true, 'ColorActive' => false, 'Color' => -1],
-                            ['Value' => 1, 'Caption' => $this->Translate('Lock'),      'IconValue' => 'Lock',      'IconActive' => true, 'ColorActive' => false, 'Color' => -1],
-                            ['Value' => 2, 'Caption' => $this->Translate('Unlock'),    'IconValue' => 'LockOpen',  'IconActive' => true, 'ColorActive' => false, 'Color' => -1],
+                            ['Value' => 0, 'Caption' => $this->Translate('Open Door'), 'IconValue' => 'door-open', 'IconActive' => true, 'Color' => -1],
+                            ['Value' => 1, 'Caption' => $this->Translate('Lock'),      'IconValue' => 'lock',      'IconActive' => true, 'Color' => -1],
+                            ['Value' => 2, 'Caption' => $this->Translate('Unlock'),    'IconValue' => 'lock-open', 'IconActive' => true, 'Color' => -1],
                         ], JSON_UNESCAPED_UNICODE),
                     ], 21);
                     $this->EnableAction('lockControl');
