@@ -30,11 +30,11 @@ class SwitchBotDevice extends IPSModule
 
         $this->SetReceiveDataFilter('.*' . $this->ReadPropertyString('deviceID') . '.*');
         $stateVariable = true;
-        $this->RegisterProfile('SwitchBot.UpDown', 'Bulb', '', '', 0, 1, 0, '', 1);
+        $this->RegisterProfile('SwitchBot.UpDown', 'arrows-up-down', '', '', 0, 1, 0, '', 1);
         IPS_SetVariableProfileAssociation('SwitchBot.UpDown', 0, '▲', '', -1);
         IPS_SetVariableProfileAssociation('SwitchBot.UpDown', 1, '▼', '', -1);
-        $this->RegisterProfile('SwitchBot.toggle', 'TurnLeft', '', '', 1, 1, 0, '', 1);
-        IPS_SetVariableProfileAssociation('SwitchBot.toggle', 1, $this->Translate('Toggle'), 'TurnLeft', -1);
+        $this->RegisterProfile('SwitchBot.toggle', 'rotate-left', '', '', 1, 1, 0, '', 1);
+        IPS_SetVariableProfileAssociation('SwitchBot.toggle', 1, $this->Translate('Toggle'), 'rotate-left', -1);
 
         switch ($this->ReadPropertyString('deviceType')) {
             case 'Bot':
@@ -79,7 +79,7 @@ class SwitchBotDevice extends IPSModule
                 break;
 
             case 'Blind Tilt':
-                $this->RegisterProfile('SwitchBot.blindTilt', 'Shutter', '', '', 0, 100, 25, '', 1);
+                $this->RegisterProfile('SwitchBot.blindTilt', 'blinds', '', '', 0, 100, 25, '', 1);
                 IPS_SetVariableProfileAssociation('SwitchBot.blindTilt', 0, $this->Translate('Up'), '', -1);
                 IPS_SetVariableProfileAssociation('SwitchBot.blindTilt', 25, '25 %%', '', 0x00FF00);
                 IPS_SetVariableProfileAssociation('SwitchBot.blindTilt', 50, $this->Translate('Open'), '', 0x00FF00);
@@ -113,7 +113,7 @@ class SwitchBotDevice extends IPSModule
 
             case 'TV':
             case 'Set Top Box':
-                $this->RegisterProfile('SwitchBot.setChannel', 'TV', '', '', 0, 9, 1, '', 1);
+                $this->RegisterProfile('SwitchBot.setChannel', 'tv', '', '', 0, 9, 1, '', 1);
                 $this->RegisterVariableInteger('SetChannel', $this->Translate('Channel'), 'SwitchBot.setChannel', 25);
                 $this->EnableAction('SetChannel');
                 $this->RegisterVariableInteger('setMute', $this->Translate('Mute'), 'SwitchBot.toggle', 32);
@@ -126,7 +126,7 @@ class SwitchBotDevice extends IPSModule
 
             case 'DVD':
             case 'Speaker':
-                $this->RegisterProfile('SwitchBot.setPlayback', 'TV', '', '', 0, 6, 1, '', 1);
+                $this->RegisterProfile('SwitchBot.setPlayback', 'tv', '', '', 0, 6, 1, '', 1);
                 IPS_SetVariableProfileAssociation('SwitchBot.setPlayback', 0, $this->Translate('FastForward'), '', -1);
                 IPS_SetVariableProfileAssociation('SwitchBot.setPlayback', 1, $this->Translate('Rewind'), '', -1);
                 IPS_SetVariableProfileAssociation('SwitchBot.setPlayback', 2, $this->Translate('Next'), '', -1);
@@ -140,19 +140,19 @@ class SwitchBotDevice extends IPSModule
 
             case 'AI Art Frame':
                 $stateVariable = false;
-                $this->RegisterProfile('SwitchBot.setAIFrame', 'Repeat', '', '', 0, 1, 1, '', 1);
+                $this->RegisterProfile('SwitchBot.setAIFrame', 'arrows-rotate', '', '', 0, 1, 1, '', 1);
                 IPS_SetVariableProfileAssociation('SwitchBot.setAIFrame', 0, $this->Translate('Next'), '', -1);
                 IPS_SetVariableProfileAssociation('SwitchBot.setAIFrame', 1, $this->Translate('Previous'), '', -1);
                 $this->RegisterVariableInteger('setAIFrame', $this->Translate('Switch Image'), 'SwitchBot.setAIFrame', 40);
                 $this->EnableAction('setAIFrame');
-                $this->RegisterProfile('SwitchBot.displayMode', 'Repeat', '', '', 0, 1, 1, '', 1);
+                $this->RegisterProfile('SwitchBot.displayMode', 'arrows-rotate', '', '', 0, 1, 1, '', 1);
                 IPS_SetVariableProfileAssociation('SwitchBot.displayMode', 0, $this->Translate('Static'), '', -1);
                 IPS_SetVariableProfileAssociation('SwitchBot.displayMode', 1, $this->Translate('Slideshow'), '', -1);
                 break;
             
             case 'Robot Vacuum Cleaner S1':
             case 'Robot Vacuum Cleaner S1 Plus':
-                $this->RegisterProfile('SwitchBot.setSuctionLevel', 'Intensity', '', '', 0, 3, 1, '', 1);
+                $this->RegisterProfile('SwitchBot.setSuctionLevel', 'gauge', '', '', 0, 3, 1, '', 1);
                 $stateVariable = false;
                 $this->RegisterVariableInteger('setVacuuming', $this->Translate('Vacuum'), '~Playback', 10);
                 $this->EnableAction('setVacuuming');
@@ -164,7 +164,7 @@ class SwitchBotDevice extends IPSModule
             case 'Air Purifier Table VOC':
             case 'Air Purifier PM2.5':
             case 'Air Purifier Table PM2.5':
-                $this->RegisterProfile('SwitchBot.purifierMode', 'Climate', '', '', 1, 4, 1, '', 1);
+                $this->RegisterProfile('SwitchBot.purifierMode', 'wind', '', '', 1, 4, 1, '', 1);
                 IPS_SetVariableProfileAssociation('SwitchBot.purifierMode', 1, $this->Translate('Fan Mode'), '', -1);
                 IPS_SetVariableProfileAssociation('SwitchBot.purifierMode', 2, $this->Translate('Auto Mode'), '', -1);
                 IPS_SetVariableProfileAssociation('SwitchBot.purifierMode', 3, $this->Translate('Sleep Mode'), '', -1);
@@ -172,7 +172,7 @@ class SwitchBotDevice extends IPSModule
                 //$stateVariable = false;
                 $this->RegisterVariableInteger('setPurifierMode', $this->Translate('Mode'), 'SwitchBot.purifierMode', 21);
                 $this->EnableAction('setPurifierMode');
-                $this->RegisterProfile('SwitchBot.fanSpeed', 'Ventilation', '', '', 1, 3, 1, '', 1);
+                $this->RegisterProfile('SwitchBot.fanSpeed', 'fan', '', '', 1, 3, 1, '', 1);
                 IPS_SetVariableProfileAssociation('SwitchBot.fanSpeed', 1, $this->Translate('Level') . ' 1', '', -1);
                 IPS_SetVariableProfileAssociation('SwitchBot.fanSpeed', 2, $this->Translate('Level') . ' 2', '', -1);
                 IPS_SetVariableProfileAssociation('SwitchBot.fanSpeed', 3, $this->Translate('Level') . ' 3', '', -1);
